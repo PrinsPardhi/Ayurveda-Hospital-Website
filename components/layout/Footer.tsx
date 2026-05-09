@@ -85,7 +85,7 @@ export function Footer() {
               {[
                 { href: SITE_CONFIG.instagram, icon: InstagramIcon, label: "Instagram" },
                 { href: SITE_CONFIG.facebook, icon: FacebookIcon, label: "Facebook" },
-                { href: "#", icon: YoutubeIcon, label: "YouTube" },
+                { href: "https://www.youtube.com/@theyogainstitute", icon: YoutubeIcon, label: "YouTube" },
               ].map(({ href, icon: Icon, label }) => (
                 <a
                   key={label}

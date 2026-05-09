@@ -9,12 +9,13 @@ import { VideoSection } from "@/components/home/VideoSection";
 import { FacilitiesSection } from "@/components/home/FacilitiesSection";
 import { MapSection } from "@/components/home/MapSection";
 import { GallerySection } from "@/components/home/GallerySection";
+import { SuccessShortsSection } from "@/components/home/SuccessShortsSection";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name} | Ayurvedic Hospital in Mumbai`,
   description:
-    "Mumbai's premier Ayurvedic hospital. Panchakarma, Shirodhara, Abhyanga & 80+ authentic treatments. 25+ years of holistic healing. Book your free consultation today.",
+    "Mumbai's premier Ayurvedic hospital. Panchakarma, Shirodhara, Abhyanga & classical Ayurvedic treatments. Experience holistic healing. Book your free consultation today.",
 };
 
 export default function HomePage() {
@@ -44,6 +45,7 @@ export default function HomePage() {
 
       <DoctorsSection />
       <TestimonialsSection />
+      <SuccessShortsSection />
       <VideoSection />
       <FacilitiesSection />
       <MapSection />

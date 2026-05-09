@@ -3,12 +3,12 @@
 import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 import {
-  Sparkles, Droplets, Wind, Activity, Shield, Crown, Leaf, Zap, Clock, ArrowRight,
+  Sparkles, Droplets, Wind, Shield, Crown, Clock, ArrowRight,
 } from "lucide-react";
 import { TREATMENTS } from "@/lib/constants";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
-  Sparkles, Droplets, Wind, Activity, Shield, Crown, Leaf, Zap,
+  Sparkles, Droplets, Wind, Shield, Crown,
 };
 
 const containerVariants: Variants = {
@@ -61,7 +61,7 @@ export function ServicesSection() {
           viewport={{ once: true, margin: "-40px" }}
         >
           {TREATMENTS.map((treatment) => {
-            const Icon = iconMap[treatment.icon] || Leaf;
+            const Icon = iconMap[treatment.icon]!;
             return (
               <motion.div key={treatment.id} variants={cardVariants} transition={{ duration: 0.4 }}>
                 <Link href={`/treatments#${treatment.id}`} className="block h-full group">

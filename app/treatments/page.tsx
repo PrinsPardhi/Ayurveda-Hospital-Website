@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Sparkles, Droplets, Wind, Activity, Shield, Crown, Leaf, Zap, Clock, ArrowRight,
+  Sparkles, Droplets, Wind, Shield, Crown, Clock, ArrowRight,
 } from "lucide-react";
 import { TREATMENTS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Ayurvedic Treatments | Dhanvantari Hospital Mumbai",
   description:
-    "Explore 80+ authentic Ayurvedic treatments including Panchakarma, Shirodhara, Abhyanga, Pizhichil & more. Administered by expert physicians using classical protocols.",
+    "Explore our classical Ayurvedic treatments including Panchakarma, Shirodhara, Abhyanga & more. Administered by expert physicians using classical protocols.",
 };
 
 const iconMap: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
-  Sparkles, Droplets, Wind, Activity, Shield, Crown, Leaf, Zap,
+  Sparkles, Droplets, Wind, Shield, Crown,
 };
 
 export default function TreatmentsPage() {
@@ -37,7 +37,7 @@ export default function TreatmentsPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {TREATMENTS.map((treatment) => {
-            const Icon = iconMap[treatment.icon] || Leaf;
+            const Icon = iconMap[treatment.icon]!;
             return (
               <div
                 key={treatment.id}

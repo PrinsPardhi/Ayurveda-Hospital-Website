@@ -5,6 +5,7 @@ import { TopBar } from "@/components/layout/TopBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
+import { MobileActionBar } from "@/components/shared/MobileActionBar";
 import { SITE_CONFIG } from "@/lib/constants";
 
 const playfair = Playfair_Display({
@@ -129,9 +130,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans bg-white text-dark antialiased">
         <TopBar />
         <Navbar />
-        <main>{children}</main>
+        <main className="pb-16 lg:pb-0">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <MobileActionBar />
       </body>
     </html>
   );

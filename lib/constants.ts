@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   whatsapp: "919876543210",
   instagram: "https://instagram.com/dhanvantarihospital",
   facebook: "https://facebook.com/dhanvantarihospital",
-  youtube: "https://www.youtube.com/embed/gSmpPjuFX6A",
+  youtube: "https://www.youtube.com/embed/YwxabXeE-hY",
   googleMapsEmbed:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.0!2d72.8296!3d19.0595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sDhanvantari+Ayurvedic+Hospital!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
   hours: {
@@ -67,16 +67,6 @@ export const TREATMENTS = [
     tag: "Signature",
   },
   {
-    id: "nasyam",
-    name: "Nasyam",
-    description:
-      "Therapeutic nasal administration of herbal oils that clears the head channels and treats ENT disorders.",
-    icon: "Activity",
-    duration: "30–45 min",
-    color: "#4A7043",
-    tag: "",
-  },
-  {
     id: "kativasti",
     name: "Kati Vasti",
     description:
@@ -95,26 +85,6 @@ export const TREATMENTS = [
     duration: "60–90 min",
     color: "#8C2F2F",
     tag: "Royal Therapy",
-  },
-  {
-    id: "njavara",
-    name: "Njavarakizhi",
-    description:
-      "Bolus massage using rice cooked in milk and herbal decoctions, rejuvenating muscles and improving skin tone.",
-    icon: "Leaf",
-    duration: "60–75 min",
-    color: "#C17A3F",
-    tag: "",
-  },
-  {
-    id: "udwarthanam",
-    name: "Udwarthanam",
-    description:
-      "Invigorating herbal powder massage that reduces excess fat tissue, improves skin texture and body lightness.",
-    icon: "Zap",
-    duration: "45–60 min",
-    color: "#4A7043",
-    tag: "",
   },
 ];
 

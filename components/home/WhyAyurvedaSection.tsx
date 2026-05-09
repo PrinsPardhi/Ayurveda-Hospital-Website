@@ -1,8 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight, ChevronDown } from "lucide-react";
 import { STATS, DOSHA_DATA } from "@/lib/constants";
 
 const benefits = [
@@ -15,6 +16,8 @@ const benefits = [
 ];
 
 export function WhyAyurvedaSection() {
+  const [activeDosha, setActiveDosha] = useState<string | null>(null);
+
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -93,23 +96,62 @@ export function WhyAyurvedaSection() {
                 Understanding your <strong className="text-[#2C2C2C]">Prakriti</strong> is the
                 foundation of all Ayurvedic treatment.
               </p>
-              <div className="grid grid-cols-3 gap-3">
-                {DOSHA_DATA.map((d) => (
-                  <div
-                    key={d.name}
-                    className="rounded-xl p-4 border text-center"
-                    style={{ backgroundColor: `${d.color}10`, borderColor: `${d.color}25` }}
-                  >
-                    <div className="text-2xl mb-2">{d.symbol}</div>
-                    <h4 className="font-bold text-sm" style={{ color: d.color }}>{d.name}</h4>
-                    <p className="text-[10px] text-[#7a7a6e] mt-1">{d.element}</p>
-                    <ul className="mt-2 space-y-0.5">
-                      {d.qualities.map((q) => (
-                        <li key={q} className="text-[10px] text-[#4a4a42]">{q}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+              <div className="space-y-2">
+                {DOSHA_DATA.map((d) => {
+                  const isOpen = activeDosha === d.name;
+                  return (
+                    <motion.div
+                      key={d.name}
+                      className="rounded-xl border overflow-hidden cursor-pointer"
+                      style={{ borderColor: `${d.color}25` }}
+                      onClick={() => setActiveDosha(isOpen ? null : d.name)}
+                      layout
+                    >
+                      <div
+                        className="flex items-center justify-between p-3.5"
+                        style={{ backgroundColor: `${d.color}10` }}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="text-xl">{d.symbol}</span>
+                          <div className="text-left">
+                            <h4 className="font-bold text-sm" style={{ color: d.color }}>{d.name}</h4>
+                            <p className="text-[10px] text-[#7a7a6e]">{d.element}</p>
+                          </div>
+                        </div>
+                        <motion.div
+                          animate={{ rotate: isOpen ? 180 : 0 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <ChevronDown className="w-4 h-4 text-[#7a7a6e]" />
+                        </motion.div>
+                      </div>
+                      <AnimatePresence>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25, ease: "easeInOut" }}
+                            className="overflow-hidden"
+                          >
+                            <div className="px-3.5 pb-3.5 pt-2 space-y-2 text-xs text-[#4a4a42] leading-relaxed border-t"
+                              style={{ borderColor: `${d.color}15` }}
+                            >
+                              <div>
+                                <span className="font-semibold text-[#2C2C2C]">Qualities: </span>
+                                {d.qualities.join(", ")}
+                              </div>
+                              <div>
+                                <span className="font-semibold text-[#2C2C2C]">Imbalance signs: </span>
+                                {d.imbalance}
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
 

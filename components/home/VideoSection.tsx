@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, X, CheckCircle2 } from "lucide-react";
 
-const VIDEO_ID = "EJhP38IZuWo";
+const VIDEO_ID = "YwxabXeE-hY";
 const THUMBNAIL = `https://img.youtube.com/vi/${VIDEO_ID}/hqdefault.jpg`;
 const EMBED_URL = `https://www.youtube.com/embed/${VIDEO_ID}`;
 
@@ -99,7 +99,7 @@ export function VideoSection() {
                   {/* Video info badge */}
                   <div className="absolute bottom-3 left-3 flex items-center gap-2">
                     <div className="bg-black/70 text-white text-xs px-2.5 py-1 rounded-md backdrop-blur-sm">
-                      ▶ Understanding Ayurveda — 8 min
+                      ▶ Ayurvedic Daily Routine — 6 min
                     </div>
                   </div>
                 </div>
